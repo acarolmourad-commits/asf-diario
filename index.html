@@ -82,7 +82,7 @@ a{color:var(--azul)}
 
 <!-- GUIA RÁPIDO -->
 <div class="card"><h2>📖 Como usar seu diário (passo a passo)</h2>
-<div class="passo"><div class="num">1</div><div><b>Antes de entrar na água:</b> confira a <a href="https://acarolmourad-commits.github.io/asf-previsao/">ASF Previsão</a> (ondas, vento e temperatura) e a <a href="https://pam.marinha.mil.br/tabuamares/tabuamares.html">Tábua de Marés — Marinha</a>. Anote mentalmente a previsão.</div></div>
+<div class="passo"><div class="num">1</div><div><b>Antes de entrar na água:</b> confira a <a href="https://previsao.asf.surf/">ASF Previsão</a> (ondas, vento e temperatura) e a <a href="https://pam.marinha.mil.br/tabuamares/tabuamares.html">Tábua de Marés — Marinha</a>. Anote mentalmente a previsão.</div></div>
 <div class="passo"><div class="num">2</div><div><b>Durante a sessão:</b> conte suas ondas (ou estime) e observe o vento: está terral (liso), offshore, side ou onshore?</div></div>
 <div class="passo"><div class="num">3</div><div><b>Ao sair:</b> registre tudo aqui em menos de 1 minuto — data, pico, condições, prancha e uma nota honesta de 1 a 10.</div></div>
 <div class="passo"><div class="num">4</div><div><b>A cada 10 sessões:</b> revise o histórico e procure padrões: em que maré você surfa melhor? Qual prancha rendeu mais no marol de verão?</div></div>
@@ -125,7 +125,7 @@ a{color:var(--azul)}
 <label>Nota da sessão (1–10)</label><input type="number" id="nota" min="1" max="10" placeholder="8">
 <label>Anotações</label><textarea id="obs" rows="2" placeholder="Ex.: drop mais fundo funcionando; remada cansou no final; melhor série na maré enchendo"></textarea>
 <button class="salvar" onclick="salvar()">Salvar sessão</button>
-<p style="margin-top:.7rem;font-size:.85rem;color:#777">💡 Antes de surfar, confira a <a href="https://acarolmourad-commits.github.io/asf-previsao/">Previsão</a> e a <a href="https://pam.marinha.mil.br/tabuamares/tabuamares.html">Maré</a>, e aqueça com o <a href="https://acarolmourad-commits.github.io/asf-yoga/">ASF Yoga</a>.</p>
+<p style="margin-top:.7rem;font-size:.85rem;color:#777">💡 Antes de surfar, confira a <a href="https://previsao.asf.surf/">Previsão</a> e a <a href="https://pam.marinha.mil.br/tabuamares/tabuamares.html">Maré</a>, e aqueça com o <a href="https://yoga.asf.surf/">ASF Yoga</a>.</p>
 </div>
 
 <!-- HISTÓRICO -->
@@ -168,7 +168,7 @@ a{color:var(--azul)}
 <details><summary>Meus dados ficam salvos onde?</summary><p>Tudo fica no navegador do seu dispositivo (localStorage) — nada é enviado a servidores. Use "Backup JSON" para guardar uma cópia e "Restaurar" se trocar de aparelho.</p></details>
 </section>
 </main>
-<footer>Parte do ecossistema <a href="https://acarolmourad-commits.github.io/asf-app/">ASF — Associação de Surf Feminino</a> · Publicado via GitHub Pages</footer>
+<footer>Parte do ecossistema <a href="https://asf.surf/">ASF — Associação de Surf Feminino</a> · Publicado via GitHub Pages</footer>
 <script>
 let regs=JSON.parse(localStorage.getItem('asfdiario')||'[]');
 document.getElementById('data').valueAsDate=new Date();
@@ -207,7 +207,7 @@ render();
 </script>
 
 <!-- ASF LGPD footer -->
-<footer style="margin-top:40px;padding:16px;text-align:center;font-size:12px;opacity:.75"><a href="https://acarolmourad-commits.github.io/asf-app/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="https://acarolmourad-commits.github.io/asf-app/cookies.html" target="_blank" rel="noopener">Política de Cookies</a> · <a href="https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a> · ASF — Associação de Surf Feminino</footer>
+<footer style="margin-top:40px;padding:16px;text-align:center;font-size:12px;opacity:.75"><a href="https://asf.surf/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="https://asf.surf/cookies.html" target="_blank" rel="noopener">Política de Cookies</a> · <a href="https://asf.surf/termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a> · ASF — Associação de Surf Feminino</footer>
 <script src="https://acarolmourad-commits.github.io/asf-app/asf-network.js" defer></script>
 </body>
 </html>
