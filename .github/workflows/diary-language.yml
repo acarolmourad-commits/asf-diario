@@ -1,0 +1,27 @@
+name: ASF satellite journal language and data compatibility
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'tests/diary-language-browser.cjs'
+      - '.github/workflows/diary-language.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  journal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated Chromium and test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/asf-diary" playwright@1.62.1 --no-audit --no-fund
+          "$RUNNER_TEMP/asf-diary/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify languages and legacy data with synthetic sessions
+        run: NODE_PATH="$RUNNER_TEMP/asf-diary/node_modules" node tests/diary-language-browser.cjs

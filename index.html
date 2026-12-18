@@ -62,6 +62,16 @@ footer{background:var(--escuro);color:#cfe;padding:1.5rem;text-align:center;font
 footer a{color:#ff9ec0}
 a{color:var(--azul)}
 .dica{background:#eef4ff;border-left:4px solid var(--azul);border-radius:.5rem;padding:.7rem .9rem;font-size:.88rem;margin-top:.8rem}
+.copy-en,html[lang="en"] .copy-pt{display:none}
+html[lang="en"] .copy-en{display:inline}
+.diario-idioma{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;margin-top:.8rem}
+.diario-idioma a{color:#12303a;background:#fff;padding:.35rem .55rem;border-radius:.4rem;text-decoration:underline}
+.diario-idioma a[aria-current="page"]{outline:2px solid currentColor;outline-offset:2px}
+:focus-visible{outline:3px solid #164b79;outline-offset:3px}
+.reg>div{min-width:0;overflow-wrap:anywhere}
+.reg .del{flex:none;margin-left:.45rem}
+#diario-aviso:not(:empty){margin:.65rem 0;color:#284754;font-weight:600;overflow-wrap:anywhere}
+table.guia{overflow-wrap:anywhere}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"ASF Diário","url":"https://diario.asf.surf/","applicationCategory":"SportsApplication","operatingSystem":"Web","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"ASF — Associação Surf Feminino","url":"https://asf.surf/"}}
@@ -76,120 +86,217 @@ a{color:var(--azul)}
 <script src="https://asf.surf/asf-standard.js?v=20261209" defer></script>
 </head>
 <body class="asf-standard" data-asf-layout="app" data-asf-theme="20261209" data-asf-app="diario">
-<header><h1>📝 ASF Diário</h1><p>Registre suas sessões, aprenda a ler o mar do litoral norte de SP e veja sua evolução temporada a temporada.</p></header>
+<header><h1 data-en="📝 ASF Surf Journal">📝 ASF Diário</h1><p data-en="Record your sessions, learn to read sea conditions on São Paulo’s North Coast and track your progress from season to season.">Registre suas sessões, aprenda a ler o mar do litoral norte de SP e veja sua evolução temporada a temporada.</p><nav class="asf-standard-language diario-idioma" aria-label="Idioma"><a href="/" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a><a href="/?lang=en" lang="en" hreflang="en">English</a></nav></header>
 
 <main>
+<noscript><p lang="pt-BR">O Diário precisa de JavaScript para mostrar e salvar sessões.</p><p lang="en">The Surf Journal needs JavaScript to show and save sessions.</p></noscript>
 
 <!-- GUIA RÁPIDO -->
-<div class="card"><h2>📖 Como usar seu diário (passo a passo)</h2>
-<div class="passo"><div class="num">1</div><div><b>Antes de entrar na água:</b> confira a <a href="https://previsao.asf.surf/">ASF Previsão</a> (ondas, vento e temperatura) e a <a href="https://pam.marinha.mil.br/tabuamares/tabuamares.html">Tábua de Marés — Marinha</a>. Anote mentalmente a previsão.</div></div>
-<div class="passo"><div class="num">2</div><div><b>Durante a sessão:</b> conte suas ondas (ou estime) e observe o vento: está terral (liso), offshore, side ou onshore?</div></div>
-<div class="passo"><div class="num">3</div><div><b>Ao sair:</b> registre tudo aqui em menos de 1 minuto — data, pico, condições, prancha e uma nota honesta de 1 a 10.</div></div>
-<div class="passo"><div class="num">4</div><div><b>A cada 10 sessões:</b> revise o histórico e procure padrões: em que maré você surfa melhor? Qual prancha rendeu mais no marol de verão?</div></div>
-<div class="dica">💡 Diário + previsão = aprendizado acelerado. Quem anota evolui mais rápido porque transforma cada sessão em dados.</div>
+<div class="card"><h2 data-en="📖 How to use your surf journal">📖 Como usar seu diário (passo a passo)</h2>
+<div class="passo"><div class="num">1</div><div><span class="copy-pt" lang="pt-BR"><b>Antes de entrar na água:</b> confira a <a href="https://previsao.asf.surf/">ASF Previsão</a> (ondas, vento e temperatura) e a <a href="https://pam.marinha.mil.br/tabuamares/tabuamares.html">Tábua de Marés — Marinha</a>. Anote mentalmente a previsão.</span><span class="copy-en" lang="en"><b>Before entering the water:</b> check <a href="https://previsao.asf.surf/?lang=en">ASF Forecast</a> for waves, wind and temperature, and the <a href="https://pam.marinha.mil.br/tabuamares/tabuamares.html" hreflang="pt-BR">Brazilian Navy’s tide tables (Portuguese)</a>. Note what the forecast says.</span></div></div>
+<div class="passo"><div class="num">2</div><div><span class="copy-pt" lang="pt-BR"><b>Durante a sessão:</b> conte suas ondas (ou estime) e observe o vento: está terral (liso), offshore, side ou onshore?</span><span class="copy-en" lang="en"><b>During your session:</b> count or estimate the waves you caught and notice whether the wind is offshore, cross-shore or onshore.</span></div></div>
+<div class="passo"><div class="num">3</div><div><span class="copy-pt" lang="pt-BR"><b>Ao sair:</b> registre tudo aqui em menos de 1 minuto — data, pico, condições, prancha e uma nota honesta de 1 a 10.</span><span class="copy-en" lang="en"><b>After you come out:</b> record the date, break, conditions, board and your own rating from 1 to 10.</span></div></div>
+<div class="passo"><div class="num">4</div><div><span class="copy-pt" lang="pt-BR"><b>A cada 10 sessões:</b> revise o histórico e procure padrões: em que maré você surfa melhor? Qual prancha rendeu mais no marol de verão?</span><span class="copy-en" lang="en"><b>Every 10 sessions:</b> look back for patterns. Which tide worked best for you? Which board did you prefer in small summer waves?</span></div></div>
+<div class="dica"><span class="copy-pt" lang="pt-BR">💡 Diário + previsão = aprendizado acelerado. Quem anota evolui mais rápido porque transforma cada sessão em dados.</span><span class="copy-en" lang="en">💡 Compare your journal with the forecast to see what changed from one session to the next.</span></div>
 </div>
 
 <!-- STATS -->
-<div class="card"><h2>Suas estatísticas 📊</h2><div class="stats">
-<div><strong id="nSess">0</strong>Sessões</div><div><strong id="nOndas">0</strong>Ondas</div><div><strong id="tTotal">0h</strong>Tempo</div><div><strong id="mNota">–</strong>Nota média</div>
+<div class="card"><h2 data-en="Your stats 📊">Suas estatísticas 📊</h2><div class="stats">
+<div><strong id="nSess">0</strong><span data-en="Sessions">Sessões</span></div><div><strong id="nOndas">0</strong><span data-en="Waves">Ondas</span></div><div><strong id="tTotal">0h</strong><span data-en="Time in the water">Tempo</span></div><div><strong id="mNota">–</strong><span data-en="Average rating">Nota média</span></div>
 </div>
-<button class="sec" onclick="exportCSV()">⬇ Exportar CSV</button>
-<button class="sec" onclick="exportJSON()">⬇ Backup JSON</button>
-<button class="sec" onclick="importJSON()">⬆ Restaurar backup</button>
+<button class="sec" onclick="exportCSV()" data-en="⬇ Export CSV">⬇ Exportar CSV</button>
+<button class="sec" onclick="exportJSON()" data-en="⬇ JSON backup">⬇ Backup JSON</button>
+<button class="sec" onclick="importJSON()" data-en="⬆ Restore backup">⬆ Restaurar backup</button>
 <input type="file" id="impFile" accept=".json" style="display:none" onchange="doImport(event)">
+<p class="dica" data-en="Restoring a JSON backup replaces the sessions in this browser. Export your current backup first if you want to keep it.">Restaurar um backup JSON substitui as sessões deste navegador. Exporte o backup atual primeiro se quiser guardá-lo.</p>
+<p id="diario-aviso" role="status" aria-live="polite"></p>
 </div>
 
 <!-- FORM -->
-<div class="card"><h2>Nova sessão 🌊</h2>
-<label>Data</label><input type="date" id="data">
-<label>Praia / Pico</label>
+<div class="card"><h2 data-en="New session 🌊">Nova sessão 🌊</h2>
+<label for="data" data-en="Date">Data</label><input type="date" id="data">
+<label for="praia" data-en="Beach or surf break">Praia / Pico</label>
 <select id="praia">
-<option value="">Escolha ou descreva nas anotações…</option>
+<option value="" data-en="Choose a break or describe it in the notes…">Escolha ou descreva nas anotações…</option>
 <option>Praia Grande (Ubatuba)</option><option>Toninhas (Ubatuba)</option><option>Itamambuca (Ubatuba)</option>
 <option>Vermelha do Norte (Ubatuba)</option><option>Enseada (Ubatuba)</option><option>Maresias (São Sebastião)</option>
 <option>Baleia (São Sebastião)</option><option>Cambury (São Sebastião)</option><option>Juquehy (São Sebastião)</option>
 <option>Barra do Una (São Sebastião)</option><option>Paúba (São Sebastião)</option><option>Guaecá (São Sebastião)</option>
 <option>Barra do Sahy (São Sebastião)</option><option>Praia Brava (Caraguatatuba)</option><option>Cocanha (Caraguatatuba)</option>
-<option>Ilhabela — Castelhanos/Bonete</option><option>Outro (descreva nas anotações)</option>
+<option>Ilhabela — Castelhanos/Bonete</option><option value="Outro (descreva nas anotações)" data-en="Other (describe in the notes)">Outro (descreva nas anotações)</option>
 </select>
-<label>Tamanho das ondas</label>
-<select id="tam"><option value="">—</option><option>0,5 m (marolinha)</option><option>0,5–1 m (marol)</option><option>1–1,5 m</option><option>1,5–2 m (grande)</option><option>+2 m (série pesada)</option></select>
-<label>Vento</label>
-<select id="vento"><option value="">—</option><option>Terral (manhã, mar liso)</option><option>Offshore (terra → mar)</option><option>Fraco/variável</option><option>Side shore (lateral)</option><option>Onshore (mar → terra, mar picado)</option></select>
-<label>Maré</label>
-<select id="mare"><option value="">—</option><option>Seca (baixa)</option><option>Enchendo</option><option>Cheia (alta)</option><option>Vazando</option></select>
-<label>Prancha usada</label>
-<select id="prancha"><option value="">—</option><option>Longboard (9'+)</option><option>Funboard / Evolution (7'–8')</option><option>Fish (5'–6'6)</option><option>Shortboard (performance)</option><option>Stand up paddle</option><option>Bodyboard</option></select>
-<label>Duração (min)</label><input type="number" id="dur" min="1" placeholder="60">
-<label>Ondas pegas</label><input type="number" id="ondas" min="0" placeholder="10">
-<label>Nota da sessão (1–10)</label><input type="number" id="nota" min="1" max="10" placeholder="8">
-<label>Anotações</label><textarea id="obs" rows="2" placeholder="Ex.: drop mais fundo funcionando; remada cansou no final; melhor série na maré enchendo"></textarea>
-<button class="salvar" onclick="salvar()">Salvar sessão</button>
-<p style="margin-top:.7rem;font-size:.85rem;color:#777">💡 Antes de surfar, confira a <a href="https://previsao.asf.surf/">Previsão</a> e a <a href="https://pam.marinha.mil.br/tabuamares/tabuamares.html">Maré</a>, e aqueça com o <a href="https://yoga.asf.surf/">ASF Yoga</a>.</p>
+<label for="tam" data-en="Wave height">Tamanho das ondas</label>
+<select id="tam"><option value="">—</option><option value="0,5 m (marolinha)" data-en="0.5 m (small waves)">0,5 m (marolinha)</option><option value="0,5–1 m (marol)" data-en="0.5–1 m (small swell)">0,5–1 m (marol)</option><option value="1–1,5 m" data-en="1–1.5 m">1–1,5 m</option><option value="1,5–2 m (grande)" data-en="1.5–2 m (large waves)">1,5–2 m (grande)</option><option value="+2 m (série pesada)" data-en="Over 2 m (powerful sets)">+2 m (série pesada)</option></select>
+<label for="vento" data-en="Wind">Vento</label>
+<select id="vento"><option value="">—</option><option value="Terral (manhã, mar liso)" data-en="Light morning offshore (glassy sea)">Terral (manhã, mar liso)</option><option value="Offshore (terra → mar)" data-en="Offshore (land to sea)">Offshore (terra → mar)</option><option value="Fraco/variável" data-en="Light or variable">Fraco/variável</option><option value="Side shore (lateral)" data-en="Cross-shore">Side shore (lateral)</option><option value="Onshore (mar → terra, mar picado)" data-en="Onshore (sea to land, choppy)">Onshore (mar → terra, mar picado)</option></select>
+<label for="mare" data-en="Tide">Maré</label>
+<select id="mare"><option value="">—</option><option value="Seca (baixa)" data-en="Low tide">Seca (baixa)</option><option value="Enchendo" data-en="Rising tide">Enchendo</option><option value="Cheia (alta)" data-en="High tide">Cheia (alta)</option><option value="Vazando" data-en="Falling tide">Vazando</option></select>
+<label for="prancha" data-en="Board used">Prancha usada</label>
+<select id="prancha"><option value="">—</option><option>Longboard (9'+)</option><option>Funboard / Evolution (7'–8')</option><option>Fish (5'–6'6)</option><option value="Shortboard (performance)" data-en="Performance shortboard">Shortboard (performance)</option><option value="Stand up paddle" data-en="Stand-up paddleboard">Stand up paddle</option><option>Bodyboard</option></select>
+<label for="dur" data-en="Duration (minutes)">Duração (min)</label><input type="number" id="dur" min="1" placeholder="60">
+<label for="ondas" data-en="Waves caught">Ondas pegas</label><input type="number" id="ondas" min="0" placeholder="10">
+<label for="nota" data-en="Session rating (1–10)">Nota da sessão (1–10)</label><input type="number" id="nota" min="1" max="10" placeholder="8">
+<label for="obs" data-en="Notes">Anotações</label><textarea id="obs" rows="2" placeholder="Ex.: drop mais fundo funcionando; remada cansou no final; melhor série na maré enchendo" data-en-placeholder="Example: a deeper take-off worked; paddling felt tiring towards the end; best set at mid-rising tide"></textarea>
+<button class="salvar" onclick="salvar()" data-en="Save session">Salvar sessão</button>
+<p style="margin-top:.7rem;font-size:.85rem;color:#777"><span class="copy-pt" lang="pt-BR">💡 Antes de surfar, confira a <a href="https://previsao.asf.surf/">Previsão</a> e a <a href="https://pam.marinha.mil.br/tabuamares/tabuamares.html">Maré</a>, e aqueça com o <a href="https://yoga.asf.surf/">ASF Yoga</a>.</span><span class="copy-en" lang="en">💡 Before surfing, check the <a href="https://previsao.asf.surf/?lang=en">forecast</a> and the <a href="https://pam.marinha.mil.br/tabuamares/tabuamares.html" hreflang="pt-BR">tide table (Portuguese)</a>. You can warm up with <a href="https://yoga.asf.surf/">ASF Yoga</a>.</span></p>
 </div>
 
 <!-- HISTÓRICO -->
-<div class="card"><h2>Histórico 🗂️</h2><div id="lista"></div></div>
+<div class="card"><h2 data-en="Session history 🗂️">Histórico 🗂️</h2><div id="lista"></div></div>
 
 <!-- CONTEÚDO DIDÁTICO -->
-<div class="card"><h2>🌊 Aprenda a ler o mar do litoral norte</h2>
+<div class="card"><h2 data-en="🌊 How to read the sea on São Paulo’s North Coast">🌊 Aprenda a ler o mar do litoral norte</h2>
+<p class="dica" data-en="These are seasonal patterns, not a forecast or a safety recommendation. Check conditions at the beach, follow local signs and lifeguards, and get local guidance.">Esses padrões sazonais não são previsão nem orientação de segurança. Confira as condições na praia, siga a sinalização e os guarda-vidas e busque orientação local.</p>
 
-<h3>As estações do surf no litoral norte de SP</h3>
+<h3 data-en="Surf seasons on São Paulo’s North Coast">As estações do surf no litoral norte de SP</h3>
 <table class="guia">
-<tr><th>Época</th><th>Swell dominante</th><th>Condições típicas</th></tr>
-<tr><td>Outono/Inverno (abr–set)</td><td>S / SSE (frentes frias)</td><td>Ondas maiores e organizadas, terral frequente de manhã, água 19–22°C (neoprene 3/2mm)</td></tr>
-<tr><td>Primavera (out–dez)</td><td>SSE / E variável</td><td>Transição: boas sessões entre frentes, água esquentando</td></tr>
-<tr><td>Verão (dez–mar)</td><td>E / NE (marol)</td><td>Ondas menores e menos constantes, vento de leste à tarde, água 24–26°C (lycra basta)</td></tr>
+<tr><th data-en="Season">Época</th><th data-en="Typical swell direction">Swell dominante</th><th data-en="Typical conditions">Condições típicas</th></tr>
+<tr><td data-en="Autumn and winter (Apr–Sep)">Outono/Inverno (abr–set)</td><td data-en="S / SSE (cold fronts)">S / SSE (frentes frias)</td><td data-en="Larger, more organised waves, with offshore winds often in the morning. Water around 19–22°C (the guide suggests a 3/2 mm wetsuit).">Ondas maiores e organizadas, terral frequente de manhã, água 19–22°C (neoprene 3/2mm)</td></tr>
+<tr><td data-en="Spring (Oct–Dec)">Primavera (out–dez)</td><td data-en="Variable SSE / E">SSE / E variável</td><td data-en="Changeable conditions between fronts, with water warming up.">Transição: boas sessões entre frentes, água esquentando</td></tr>
+<tr><td data-en="Summer (Dec–Mar)">Verão (dez–mar)</td><td data-en="E / NE (small waves)">E / NE (marol)</td><td data-en="Smaller, less consistent waves and afternoon easterlies. Water around 24–26°C; some surfers wear a rash vest.">Ondas menores e menos constantes, vento de leste à tarde, água 24–26°C (lycra basta)</td></tr>
 </table>
 
-<h3>Vento: o fator que mais muda o mar no mesmo dia</h3>
-<p style="font-size:.92rem;line-height:1.55">No litoral norte, o <b>terral</b> (vento fraco da madrugada que sopra da terra para o mar) costuma deixar o mar liso até ~9h. Depois entra a brisa de leste/sudeste, que pica o mar nos picos expostos. Por isso a regra local é: <b>quanto mais cedo, melhor</b>. Picos abertos a leste (Maresias, Baleia) sofrem mais com o vento SE; picos de costão podem ficar protegidos.</p>
+<h3 data-en="How wind changes conditions during the day">Vento: o fator que mais muda o mar no mesmo dia</h3>
+<p style="font-size:.92rem;line-height:1.55"><span class="copy-pt" lang="pt-BR">No litoral norte, o <b>terral</b> (vento fraco da madrugada que sopra da terra para o mar) costuma deixar o mar liso até ~9h. Depois entra a brisa de leste/sudeste, que pica o mar nos picos expostos. Por isso a regra local é: <b>quanto mais cedo, melhor</b>. Picos abertos a leste (Maresias, Baleia) sofrem mais com o vento SE; picos de costão podem ficar protegidos.</span><span class="copy-en" lang="en">On this coast, light early-morning <b>offshore wind</b> can keep the water smooth. Easterly or southeasterly breezes can make exposed breaks choppy later in the day. Maresias and Baleia can be affected by southeasterlies, while a headland may shelter other breaks. Check the actual conditions rather than relying on a time of day.</span></p>
 
-<h3>Maré: cada pico tem seu horário</h3>
-<p style="font-size:.92rem;line-height:1.55">Picos de areia (beach breaks) como Maresias, Baleia e Juquehy costumam render melhor na <b>maré enchendo</b>. Na cheia, alguns bancos rasos fecham tudo de uma vez; na seca, a onda pode ficar cavada e rápida demais para iniciantes. Luas cheia e nova = <b>sizígia</b> (marés maiores); luas de quarto = <b>quadratura</b> (amplitude menor). Anote a maré de toda sessão — em 1 mês você descobre o padrão do seu pico.</p>
+<h3 data-en="Why the best tide can vary by break">Maré: cada pico tem seu horário</h3>
+<p style="font-size:.92rem;line-height:1.55"><span class="copy-pt" lang="pt-BR">Picos de areia (beach breaks) como Maresias, Baleia e Juquehy costumam render melhor na <b>maré enchendo</b>. Na cheia, alguns bancos rasos fecham tudo de uma vez; na seca, a onda pode ficar cavada e rápida demais para iniciantes. Luas cheia e nova = <b>sizígia</b> (marés maiores); luas de quarto = <b>quadratura</b> (amplitude menor). Anote a maré de toda sessão — em 1 mês você descobre o padrão do seu pico.</span><span class="copy-en" lang="en">Sandy breaks such as Maresias, Baleia and Juquehy may work better on a <b>rising tide</b>. Depending on the sandbank, waves can close out at high tide or become steep and fast at low tide. New and full moons bring <b>spring tides</b> (a larger tidal range); quarter moons bring <b>neap tides</b> (a smaller range). Record the tide after each session to compare what you actually saw.</span></p>
 
-<h3>Mini glossário</h3>
+<h3 data-en="Quick glossary">Mini glossário</h3>
 <dl class="glos">
-<dt>Período do swell</dt><dd>Intervalo entre ondas, em segundos. Acima de 10–12s = swell de fundo (ondas potentes e organizadas). Abaixo de 8s = marol de vento.</dd>
-<dt>Offshore / Onshore</dt><dd>Vento da terra para o mar (bom: segura a parede da onda) vs. do mar para a terra (ruim: desmancha a onda).</dd>
-<dt>Glass</dt><dd>Mar liso, sem textura de vento — típico das manhãs de terral.</dd>
-<dt>Maré de sizígia</dt><dd>Luas cheia e nova: marés mais altas e mais baixas do mês.</dd>
-<dt>Set / série</dt><dd>Grupo de ondas maiores que chega de tempos em tempos. Conte seus sets no diário para medir paciência e posicionamento.</dd>
+<dt data-en="Swell period">Período do swell</dt><dd data-en="The time between waves, in seconds. Periods above 10–12 seconds often indicate a more organised groundswell. Periods below 8 seconds can indicate windswell.">Intervalo entre ondas, em segundos. Acima de 10–12s = swell de fundo (ondas potentes e organizadas). Abaixo de 8s = marol de vento.</dd>
+<dt data-en="Offshore and onshore winds">Offshore / Onshore</dt><dd data-en="Offshore winds blow from land towards the sea and can hold up the wave face. Onshore winds blow towards land and can make the surface choppy.">Vento da terra para o mar (bom: segura a parede da onda) vs. do mar para a terra (ruim: desmancha a onda).</dd>
+<dt>Glass</dt><dd data-en="A smooth sea surface with little wind texture, common on light-offshore mornings.">Mar liso, sem textura de vento — típico das manhãs de terral.</dd>
+<dt data-en="Spring tide">Maré de sizígia</dt><dd data-en="Around new and full moons, the difference between high and low tide is generally larger.">Luas cheia e nova: marés mais altas e mais baixas do mês.</dd>
+<dt data-en="Wave set">Set / série</dt><dd data-en="A group of larger waves that comes through at intervals. Note the sets to reflect on your timing and positioning.">Grupo de ondas maiores que chega de tempos em tempos. Conte seus sets no diário para medir paciência e posicionamento.</dd>
 </dl>
 </div>
 
 <!-- FAQ -->
 <section class="faq card">
-<h2>Perguntas frequentes</h2>
-<details><summary>Por que registrar minhas sessões de surf?</summary><p>Anotar condições (swell, vento, maré), prancha usada e sensações ajuda a identificar padrões: você descobre em que condições surfa melhor, qual prancha rende mais em cada mar e acompanha sua evolução ao longo das temporadas.</p></details>
-<details><summary>O que anotar em cada sessão de surf?</summary><p>Data, pico, altura e período das ondas, vento (offshore, onshore ou terral), maré, prancha usada, tempo de sessão, número de ondas e uma nota pessoal. Cruzar com a ASF Previsão mostra como as condições afetaram sua performance.</p></details>
-<details><summary>Qual a melhor época para surfar no litoral norte de SP?</summary><p>Outono e inverno (abril a setembro) trazem os swells de sul e sudeste mais consistentes, com terral frequente pela manhã. No verão predominam marolas de leste/nordeste, menores mas boas para iniciantes e longboard.</p></details>
-<details><summary>O que é vento terral e por que ele é bom?</summary><p>Terral é o vento fraco que sopra da terra para o mar no início da manhã. Ele deixa o mar liso ("glass") e segura a parede da onda — as melhores condições do dia, geralmente entre 6h e 9h.</p></details>
-<details><summary>Meus dados ficam salvos onde?</summary><p>Tudo fica no navegador do seu dispositivo (localStorage) — nada é enviado a servidores. Use "Backup JSON" para guardar uma cópia e "Restaurar" se trocar de aparelho.</p></details>
+<h2 data-en="Frequently asked questions">Perguntas frequentes</h2>
+<details><summary data-en="Why record my surf sessions?">Por que registrar minhas sessões de surf?</summary><p data-en="Noting the swell, wind, tide, board and how the session felt can help you see patterns: which conditions suit you, how a board works in different waves and what changed from season to season.">Anotar condições (swell, vento, maré), prancha usada e sensações ajuda a identificar padrões: você descobre em que condições surfa melhor, qual prancha rende mais em cada mar e acompanha sua evolução ao longo das temporadas.</p></details>
+<details><summary data-en="What should I record for each session?">O que anotar em cada sessão de surf?</summary><p data-en="Note the date, break, wave height and period, wind, tide, board, time in the water, number of waves and your own rating. Compare your notes with ASF Forecast to see how the actual conditions differed.">Data, pico, altura e período das ondas, vento (offshore, onshore ou terral), maré, prancha usada, tempo de sessão, número de ondas e uma nota pessoal. Cruzar com a ASF Previsão mostra como as condições afetaram sua performance.</p></details>
+<details><summary data-en="Which season has the most consistent surf on São Paulo’s North Coast?">Qual a melhor época para surfar no litoral norte de SP?</summary><p data-en="Autumn and winter (April to September) tend to bring more consistent south and southeast swell, often with light morning offshore winds. Smaller easterly and northeasterly waves are more common in summer; check the actual conditions before choosing a session.">Outono e inverno (abril a setembro) trazem os swells de sul e sudeste mais consistentes, com terral frequente pela manhã. No verão predominam marolas de leste/nordeste, menores mas boas para iniciantes e longboard.</p></details>
+<details><summary data-en="What does terral mean, and how can it affect waves?">O que é vento terral e por que ele é bom?</summary><p data-en="Terral refers here to a light wind from land towards the sea early in the morning. It can smooth the surface and hold up the wave face. This is a local pattern, not a guarantee about any beach or time.">Terral é o vento fraco que sopra da terra para o mar no início da manhã. Ele deixa o mar liso ("glass") e segura a parede da onda — as melhores condições do dia, geralmente entre 6h e 9h.</p></details>
+<details><summary data-en="Where are my sessions stored?">Meus dados ficam salvos onde?</summary><p data-en="Your journal entries stay in this browser. Use “JSON backup” to keep a copy and “Restore backup” when moving to a new device.">Tudo fica no navegador do seu dispositivo (localStorage) — nada é enviado a servidores. Use "Backup JSON" para guardar uma cópia e "Restaurar" se trocar de aparelho.</p></details>
 </section>
 </main>
-<footer>Parte do ecossistema <a href="https://asf.surf/">ASF — Associação de Surf Feminino</a> · Publicado via GitHub Pages</footer>
+<footer><span class="copy-pt" lang="pt-BR">Parte do ecossistema <a href="https://asf.surf/">ASF — Associação de Surf Feminino</a> · Publicado via GitHub Pages</span><span class="copy-en" lang="en">Part of the <a href="https://asf.surf/?lang=en">ASF network</a> · Published via GitHub Pages</span></footer>
 <script>
-let regs=JSON.parse(localStorage.getItem('asfdiario')||'[]');
+const KEY='asfdiario';
+const journalStatus=document.getElementById('diario-aviso');
+const languageNav=document.querySelector('.diario-idioma');
+const description=document.querySelector('meta[name="description"]');
+const originalTitle=document.title,originalDescription=description.content;
+const texts=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent]);
+const placeholders=[...document.querySelectorAll('[data-en-placeholder]')].map(el=>[el,el.placeholder]);
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'pt-BR';
+let statusMessage='', statusArgs=[], regs=[], raw=null, readable=false, readingFailed=false;
+const translations=new Map([["Armazenamento bloqueado ou ilegível. Nenhum registro foi alterado.","Storage is blocked or unreadable. No entries were changed."],["O histórico mudou em outra aba. Recarregue o Diário antes de alterar registros.","The history changed in another tab. Reload the journal before making changes."],["Informe a data","Enter the date."],["O navegador não conseguiu salvar. Suas anotações foram mantidas no formulário.","The browser could not save the session. Your notes are still on the form."],["O navegador não conseguiu excluir a sessão.","The browser could not delete the session."],["O navegador não conseguiu restaurar o backup. Nenhum registro foi substituído.","The browser could not restore the backup. No entries were replaced."],["Arquivo inválido.","Invalid file."],["Erro ao ler o arquivo.","Could not read the file."],["Nenhuma sessão registrada ainda. Registre a primeira acima! 👆","No sessions recorded yet. Log your first one above! 👆"],["Sessão salva neste navegador.","Session saved in this browser."],["Sessão excluída.","Session deleted."],["ondas","waves"],["Outro (descreva nas anotações)","Other (describe in the notes)"],["0,5 m (marolinha)","0.5 m (small waves)"],["0,5–1 m (marol)","0.5–1 m (small swell)"],["1–1,5 m","1–1.5 m"],["1,5–2 m (grande)","1.5–2 m (large waves)"],["+2 m (série pesada)","Over 2 m (powerful sets)"],["Terral (manhã, mar liso)","Light morning offshore (glassy sea)"],["Offshore (terra → mar)","Offshore (land to sea)"],["Fraco/variável","Light or variable"],["Side shore (lateral)","Cross-shore"],["Onshore (mar → terra, mar picado)","Onshore (sea to land, choppy)"],["Seca (baixa)","Low tide"],["Enchendo","Rising tide"],["Cheia (alta)","High tide"],["Vazando","Falling tide"],["Shortboard (performance)","Performance shortboard"],["Stand up paddle","Stand-up paddleboard"]]);
+const t=value=>lang==='en'?(translations.get(value)||value):value;
+function status(message,...args){
+ statusMessage=message;statusArgs=args;
+ journalStatus.textContent=message==='restore-count'
+   ? (lang==='en'?'Backup restored: ':'Backup restaurado: ')+args[0]+(lang==='en'?(args[0]===1?' session.':' sessions.'):(args[0]===1?' sessão.':' sessões.'))
+   :t(message);
+}
+function linkFor(next){
+ const url=new URL(location.href);
+ if(next==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');
+ return url;
+}
+function showLanguage(){
+ const en=lang==='en';
+ document.documentElement.lang=lang;
+ document.title=en?'ASF Surf Journal | Log and review your surf sessions':originalTitle;
+ description.content=en?'Record waves, wind, tide and the board you used. Review your sessions and keep a backup of the journal saved in this browser.':originalDescription;
+ languageNav.setAttribute('aria-label',en?'Language':'Idioma');
+ for(const [el,pt] of texts)el.textContent=en?el.dataset.en:pt;
+ for(const [el,pt] of placeholders)el.placeholder=en?el.dataset.enPlaceholder:pt;
+ for(const link of languageNav.querySelectorAll('a[hreflang]')){
+  link.href=linkFor(link.hreflang).href;
+  if(lang===link.hreflang)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+ }
+ status(statusMessage,...statusArgs);
+}
+languageNav.addEventListener('click',event=>{
+ const link=event.target.closest('a[hreflang]');
+ if(!link||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ if(link.hreflang===lang)return;
+ try{history.replaceState(history.state,'',linkFor(link.hreflang).href);}catch{}
+ lang=link.hreflang;showLanguage();render();
+ window.dispatchEvent(new CustomEvent('asf:languagechange',{detail:{lang}}));
+});
+window.addEventListener('hashchange',()=>{for(const link of languageNav.querySelectorAll('a[hreflang]'))link.href=linkFor(link.hreflang).href;});
 document.getElementById('data').valueAsDate=new Date();
+
+const unavailable='Armazenamento bloqueado ou ilegível. Nenhum registro foi alterado.';
+const stale='O histórico mudou em outra aba. Recarregue o Diário antes de alterar registros.';
+function validEntries(value){
+ // Unknown extra fields are kept. Validate only the arrays and fields this app consumes.
+ return Array.isArray(value)&&value.every(r=>r&&typeof r==='object'&&!Array.isArray(r)&&
+  ['data','praia','tam','vento','mare','prancha','obs'].every(k=>r[k]==null||typeof r[k]==='string')&&
+  ['dur','ondas','nota'].every(k=>r[k]==null||typeof r[k]==='string'||typeof r[k]==='number'));
+}
+try{
+ raw=localStorage.getItem(KEY);
+ const parsed=raw===null?[]:JSON.parse(raw);
+ if(!validEntries(parsed))throw Error('Invalid journal');
+ regs=parsed;readable=true;
+}catch{readingFailed=true;status(unavailable);}
+for(const el of document.querySelectorAll('button[onclick="salvar()"],button[onclick="exportCSV()"],button[onclick="exportJSON()"],button[onclick="importJSON()"],#impFile'))el.disabled=!readable;
+function commit(next,expected,failure){
+ if(!readable){status(unavailable);return false;}
+ try{
+  if(localStorage.getItem(KEY)!==expected){status(stale);return false;}
+  const encoded=JSON.stringify(next);
+  localStorage.setItem(KEY,encoded);
+  raw=encoded;regs=next;
+  return true;
+ }catch{status(failure);return false;}
+}
 function salvar(){
  const g=id=>document.getElementById(id).value;
  const r={data:g('data'),praia:g('praia')||'—',tam:g('tam'),vento:g('vento'),mare:g('mare'),prancha:g('prancha'),
  dur:+g('dur')||0,ondas:+g('ondas')||0,nota:+g('nota')||null,obs:g('obs')};
- if(!r.data){alert('Informe a data');return;}
- regs.unshift(r);localStorage.setItem('asfdiario',JSON.stringify(regs));render();
+ if(!r.data){alert(t('Informe a data'));return;}
+ if(!commit([r,...regs],raw,'O navegador não conseguiu salvar. Suas anotações foram mantidas no formulário.'))return;
+ render();status('Sessão salva neste navegador.');
  ['tam','vento','mare','prancha','dur','ondas','nota','obs'].forEach(id=>document.getElementById(id).value='');
 }
-function del(i){regs.splice(i,1);localStorage.setItem('asfdiario',JSON.stringify(regs));render();}
-function linha(r){
- return [r.tam,r.vento,r.mare,r.prancha].filter(Boolean).join(' · ');
+function del(i){
+ if(!Number.isInteger(i)||i<0||i>=regs.length)return;
+ const next=regs.filter((_,idx)=>idx!==i);
+ if(!commit(next,raw,'O navegador não conseguiu excluir a sessão.'))return;
+ render();status('Sessão excluída.');
 }
+function linha(r){return [r.tam,r.vento,r.mare,r.prancha].filter(Boolean).map(t).join(' · ');}
 function render(){
- const n=regs.length,o=regs.reduce((s,r)=>s+r.ondas,0),t=regs.reduce((s,r)=>s+r.dur,0);
- const notas=regs.filter(r=>r.nota),m=notas.length?(notas.reduce((s,r)=>s+r.nota,0)/notas.length).toFixed(1):'–';
+ const list=document.getElementById('lista');list.replaceChildren();
+ if(!readable&&readingFailed)return;
+ const n=regs.length,o=regs.reduce((s,r)=>s+(Number(r.ondas)||0),0),time=regs.reduce((s,r)=>s+(Number(r.dur)||0),0);
+ const notas=regs.filter(r=>r.nota),m=notas.length?(notas.reduce((s,r)=>s+(Number(r.nota)||0),0)/notas.length).toFixed(1):'–';
  document.getElementById('nSess').textContent=n;document.getElementById('nOndas').textContent=o;
- document.getElementById('tTotal').textContent=Math.round(t/60*10)/10+'h';document.getElementById('mNota').textContent=m;
- document.getElementById('lista').innerHTML=regs.map((r,i)=>`<div class="reg"><div><strong>${r.praia}</strong> — ${r.data}<br><small>⏱ ${r.dur}min · 🌊 ${r.ondas} ondas${r.nota?' · ⭐ '+r.nota:''}${linha(r)?'<br>'+linha(r):''}${r.obs?'<br>📝 '+r.obs:''}</small></div><button class="del" onclick="del(${i})">🗑</button></div>`).join('')||'<p style="color:#777">Nenhuma sessão registrada ainda. Registre a primeira acima! 👆</p>';
+ document.getElementById('tTotal').textContent=Math.round(time/60*10)/10+'h';document.getElementById('mNota').textContent=m;
+ if(!n){
+  const empty=document.createElement('p');empty.style.color='#777';empty.textContent=t('Nenhuma sessão registrada ainda. Registre a primeira acima! 👆');list.append(empty);return;
+ }
+ for(const [i,r] of regs.entries()){
+  const row=document.createElement('div');row.className='reg';
+  const content=document.createElement('div'),beach=document.createElement('strong'),meta=document.createElement('small');
+  const beachText=r.praia==='Outro (descreva nas anotações)'?t(r.praia):r.praia||'';
+  beach.textContent=beachText;
+  meta.textContent='⏱ '+(r.dur??0)+'min · 🌊 '+(r.ondas??0)+' '+t('ondas')+(r.nota?' · ⭐ '+r.nota:'');
+  const info=linha(r);if(info)meta.append(document.createElement('br'),document.createTextNode(info));
+  if(r.obs)meta.append(document.createElement('br'),document.createTextNode('📝 '+r.obs));
+  content.append(beach,document.createTextNode(' — '+(r.data||'')),document.createElement('br'),meta);
+  const remove=document.createElement('button');remove.type='button';remove.className='del';remove.textContent='🗑';
+  remove.setAttribute('aria-label',(lang==='en'?'Delete session: ':'Excluir sessão: ')+beachText+' '+(r.data||''));
+  remove.addEventListener('click',()=>del(i));
+  row.append(content,remove);list.append(row);
+ }
 }
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();}
 function exportCSV(){
@@ -198,16 +305,27 @@ function exportCSV(){
  dl('asf-diario.csv',[head,...rows].join('\n'),'text/csv');
 }
 function exportJSON(){dl('asf-diario-backup.json',JSON.stringify(regs,null,2),'application/json');}
-function importJSON(){document.getElementById('impFile').click();}
+function importJSON(){if(readable)document.getElementById('impFile').click();}
 function doImport(e){
- const f=e.target.files[0];if(!f)return;
- const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(Array.isArray(d)){regs=d;localStorage.setItem('asfdiario',JSON.stringify(regs));render();alert('Backup restaurado: '+d.length+' sessões.');}else alert('Arquivo inválido.');}catch(err){alert('Erro ao ler o arquivo.');}};rd.readAsText(f);
+ const f=e.target.files[0];if(!f||!readable)return;
+ const expected=raw;
+ const rd=new FileReader();
+ rd.onerror=()=>status('Erro ao ler o arquivo.');
+ rd.onload=()=>{
+  try{
+   const d=JSON.parse(rd.result);
+   if(!validEntries(d)){status('Arquivo inválido.');return;}
+   if(!commit(d,expected,'O navegador não conseguiu restaurar o backup. Nenhum registro foi substituído.'))return;
+   render();status('restore-count',d.length);
+  }catch{status('Erro ao ler o arquivo.');}
+ };
+ rd.readAsText(f);
 }
-render();
+showLanguage();render();
 </script>
 
 <!-- ASF LGPD footer -->
-<footer style="margin-top:40px;padding:16px;text-align:center;font-size:12px;opacity:.75"><a href="https://asf.surf/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="https://asf.surf/cookies.html" target="_blank" rel="noopener">Política de Cookies</a> · <a href="https://asf.surf/termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a> · ASF — Associação de Surf Feminino</footer>
+<footer style="margin-top:40px;padding:16px;text-align:center;font-size:12px;opacity:.75"><span class="copy-pt" lang="pt-BR"><a href="https://asf.surf/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="https://asf.surf/cookies.html" target="_blank" rel="noopener">Política de Cookies</a> · <a href="https://asf.surf/termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a> · ASF — Associação de Surf Feminino</span><span class="copy-en" lang="en"><a href="https://asf.surf/privacidade.html" target="_blank" rel="noopener" hreflang="pt-BR">Privacy policy (Portuguese)</a> · <a href="https://asf.surf/cookies.html" target="_blank" rel="noopener" hreflang="pt-BR">Cookie policy (Portuguese)</a> · <a href="https://asf.surf/termos-de-uso.html" target="_blank" rel="noopener" hreflang="pt-BR">Terms of use (Portuguese)</a> · ASF · Associação de Surf Feminino</span></footer>
 <script src="https://acarolmourad-commits.github.io/asf-app/asf-network.js" defer></script>
 </body>
 </html>
